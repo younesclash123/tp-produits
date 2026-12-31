@@ -1,0 +1,50 @@
+@url = http://localhost:3000/products
+
+### Tous les produits (200)
+GET {{url}}
+
+### Un produit (200)
+GET {{url}}/2
+
+### Ajouter un produit (201)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "Clavier mécanique",
+  "price": 59.9,
+  "category": "accessoires"
+}
+
+### Modifier le prix (200)
+PATCH {{url}}/2
+Content-Type: application/json
+
+{
+  "price": 9.99
+}
+
+### Supprimer un produit (204)
+DELETE {{url}}/3
+
+### GET d'un produit inexistant (404)
+GET {{url}}/9999
+
+### POST sans price (400)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "Produit sans prix"
+}
+
+### PATCH d'un produit inexistant (404)
+PATCH {{url}}/9999
+Content-Type: application/json
+
+{
+  "price": 19.99
+}
+
+### DELETE d'un produit inexistant (404)
+DELETE {{url}}/9999
